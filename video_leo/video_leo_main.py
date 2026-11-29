@@ -9,7 +9,7 @@ spots = {1 : '1', 2 : '2' , 3: '3' , 4 : '4' , 5: '5', 6 : '6', 7 : '7' , 8: '8'
 #interaction avec while
 playing = True
 # vérifizer si la partie est finie
-complete = false
+complete = False
 #initialisation des tours
 turn = 0
 #tour précédent
