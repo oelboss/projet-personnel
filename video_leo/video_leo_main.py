@@ -28,13 +28,10 @@ while playing:
     choice = input()
     if choice =="q":
         playing = False
-    
-        turn +=1
-        spots[int(choice)] = check_turn(turn)
     #regarder si le jpoueur a mis un nombre de 1 à 9
     elif str.isdigit(choice) and int(choice) in spots :
         #regarder si l'emplacement a déjà été choisi
-        if not spots[int(choice)] in {'x', '0'}:
+        if not spots[int(choice)] in {'x', 'O'}:
             #si l'input est valide, on update la board
             turn+=1
             spots[int(choice)] = check_turn(turn)
