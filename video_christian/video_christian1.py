@@ -8,18 +8,19 @@ turn=0
 prev_turn = -1
 
 while playing:
-    os.system('cls' if os.name == 'nt' else 'clear')
+    # reset the screen
+    os.system('cls' if os.name =='nt' else 'clear')
     draw_board(spots)
-    if prev_turn == turn:
-        print("mais t con ou quoi, spot invalid, choisis qqch d'autre" )
-        prev_turn=turn
-    print("Player" + str((turn % 2)+1)+"'s turn: choisis ton spot ou appuie sur q pour abandonner")
+    print("Player" + str((turn%2)+1) +"'s turn: Pick your spot or pres q to quit")
+    #get input from player
     choice=input()
-    prev_turn = turn
-    if choice =='q':
-        playing = False
-    elif str.isdigit(choice) and int(choice) in spots:
-        if not spots[int(choice)] in ["X", "O"]: #vérifier si le spot est déja utilisé
-                turn += 1
-                spots[int(choice)] = check_turn(turn) 
-                
+    if choice == 'q':
+        playing= False
+    # vérifier si le joueur a donné un nombre entre 1 et 9
+    elif str.isdigit (choice) and int(choice) in spots:
+        #vérifier si le spot est déja pris
+        if not spots[int(choice)] in {"X","0"}:
+            # valid input, update the board
+            turn+=1
+            spots[int(choice)]= check_turn(turn)
+    
