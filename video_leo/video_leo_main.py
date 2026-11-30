@@ -42,4 +42,11 @@ while playing:
 #on imprime la board une dernière fois
 os.system('cls' if os.name == 'nt' else 'clear')
 draw_board(spots)
-# 15 min 30 de la vidéo
+#si le jeu a un gagnant, dire qui a gagné.
+if complete:
+    if check_turn(turn) == 'X' : print("Le joueur 1 a gagné!")
+    else: print("Le joueur 2 a gagné!")
+else:
+    #ex-aequo
+    print("Il n'y a pas de gagnant")
+print("merci d'avoir joué")   
